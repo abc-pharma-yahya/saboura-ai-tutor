@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Lesson {
+  id         String          @id @default(cuid())
+  title      String
+  topic      String
+  language   String          @default("ar")
+  sourceKind String?
+  sourceName String?
+  sourceText String?
+  script     String
+  createdAt  DateTime        @default(now())
+  messages   LessonMessage[]
+}
+
+model LessonMessage {
+  id        String   @id @default(cuid())
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  role      String
+  text      String
+  stepJson  String?
+  createdAt DateTime @default(now())
+}
